@@ -23,7 +23,7 @@ require_once 'core/dbConfig.php';
 			<p class="auth-subtitle">Sign in to manage your library</p>
 
 			<?php if (isset($_SESSION['message'])) { ?>
-				<div class="auth-message"><?php echo $_SESSION['message']; ?></div>
+				<div class="auth-message"><?php echo htmlspecialchars($_SESSION['message']); ?></div>
 			<?php } unset($_SESSION['message']); ?>
 
 			<form action="core/handleForms.php" method="POST">

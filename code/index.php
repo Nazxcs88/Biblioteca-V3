@@ -22,7 +22,7 @@ if (!isset($_SESSION['username'])) {
 		<h1>Biblioteca</h1>
 		<p>A Curated Collection of Authors, Genres & Books</p>
 		<div class="header-nav">
-			<span class="user-greeting">Logged in as: <strong><?php echo $_SESSION['username']; ?></strong></span>
+			<span class="user-greeting">Logged in as: <strong><?php echo htmlspecialchars($_SESSION['username']); ?></strong></span>
 			<a href="core/handleForms.php?logoutAUser=1">Logout</a>
 		</div>
 	</div>
@@ -30,7 +30,7 @@ if (!isset($_SESSION['username'])) {
 	<div class="main-container">
 
 		<?php if (isset($_SESSION['message'])) { ?>
-			<div class="auth-message" style="margin-bottom: 20px;"><?php echo $_SESSION['message']; ?></div>
+			<div class="auth-message" style="margin-bottom: 20px;"><?php echo htmlspecialchars($_SESSION['message']); ?></div>
 		<?php } unset($_SESSION['message']); ?>
 
 		<!-- ===================== ADD AUTHOR FORM ===================== -->
@@ -98,11 +98,11 @@ if (!isset($_SESSION['username'])) {
 			<?php foreach ($getAllAuthors as $row) { ?>
 			<div class="shelf-card">
 				<div class="shelf-card-header">
-					<h3><?php echo $row['first_name'] . ' ' . $row['last_name']; ?></h3>
-					<div class="subtitle"><?php echo $row['specialization']; ?></div>
+					<h3><?php echo htmlspecialchars($row['first_name']) . ' ' . htmlspecialchars($row['last_name']); ?></h3>
+					<div class="subtitle"><?php echo htmlspecialchars($row['specialization']); ?></div>
 				</div>
 				<div class="shelf-card-body">
-					<p><strong>Publisher:</strong> <?php echo $row['publisher']; ?></p>
+					<p><strong>Publisher:</strong> <?php echo htmlspecialchars($row['publisher']); ?></p>
 					<p><strong>Rating:</strong> 
 						<span class="rating">
 							<?php 
@@ -113,8 +113,8 @@ if (!isset($_SESSION['username'])) {
 						</span>
 					</p>
 					<p><strong>Added:</strong> <?php echo $row['date_added']; ?></p>
-					<p><strong>Added by:</strong> <?php echo $row['added_by'] ? $row['added_by'] : 'N/A'; ?></p>
-					<p><strong>Last updated by:</strong> <?php echo $row['last_updated_by'] ? $row['last_updated_by'] : 'N/A'; ?></p>
+					<p><strong>Added by:</strong> <?php echo $row['added_by'] ? htmlspecialchars($row['added_by']) : 'N/A'; ?></p>
+					<p><strong>Last updated by:</strong> <?php echo $row['last_updated_by'] ? htmlspecialchars($row['last_updated_by']) : 'N/A'; ?></p>
 					<p><strong>Last updated:</strong> <?php echo $row['last_updated']; ?></p>
 				</div>
 				<div class="shelf-card-actions">
@@ -143,13 +143,13 @@ if (!isset($_SESSION['username'])) {
 			<?php foreach ($getAllGenres as $row) { ?>
 			<div class="shelf-card">
 				<div class="shelf-card-header" style="background: linear-gradient(135deg, var(--green-dark), var(--green-accent));">
-					<h3><?php echo $row['genre_name']; ?></h3>
+					<h3><?php echo htmlspecialchars($row['genre_name']); ?></h3>
 				</div>
 				<div class="shelf-card-body">
-					<p><strong>Description:</strong> <?php echo $row['description']; ?></p>
+					<p><strong>Description:</strong> <?php echo htmlspecialchars($row['description']); ?></p>
 					<p><strong>Added:</strong> <?php echo $row['date_added']; ?></p>
-					<p><strong>Added by:</strong> <?php echo $row['added_by'] ? $row['added_by'] : 'N/A'; ?></p>
-					<p><strong>Last updated by:</strong> <?php echo $row['last_updated_by'] ? $row['last_updated_by'] : 'N/A'; ?></p>
+					<p><strong>Added by:</strong> <?php echo $row['added_by'] ? htmlspecialchars($row['added_by']) : 'N/A'; ?></p>
+					<p><strong>Last updated by:</strong> <?php echo $row['last_updated_by'] ? htmlspecialchars($row['last_updated_by']) : 'N/A'; ?></p>
 					<p><strong>Last updated:</strong> <?php echo $row['last_updated']; ?></p>
 				</div>
 				<div class="shelf-card-actions">

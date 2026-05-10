@@ -22,7 +22,7 @@ if (!isset($_SESSION['username'])) {
 		<h1>Biblioteca</h1>
 		<p>A Curated Collection of Authors, Genres & Books</p>
 		<div class="header-nav">
-			<span class="user-greeting">Logged in as: <strong><?php echo $_SESSION['username']; ?></strong></span>
+			<span class="user-greeting">Logged in as: <strong><?php echo htmlspecialchars($_SESSION['username']); ?></strong></span>
 			<a href="index.php">← Return to Library</a>
 			<a href="core/handleForms.php?logoutAUser=1">Logout</a>
 		</div>
@@ -33,7 +33,7 @@ if (!isset($_SESSION['username'])) {
 		<?php $getAuthorByID = getAuthorByID($pdo, $_GET['author_id']); ?>
 
 		<h2 class="section-title">
-			<?php echo $getAuthorByID['first_name'] . ' ' . $getAuthorByID['last_name']; ?>'s Bookshelf
+			<?php echo htmlspecialchars($getAuthorByID['first_name']) . ' ' . htmlspecialchars($getAuthorByID['last_name']); ?>'s Bookshelf
 		</h2>
 
 		<!-- ===================== ADD BOOK FORM ===================== -->
@@ -107,9 +107,9 @@ if (!isset($_SESSION['username'])) {
 				<?php foreach ($getBooksByAuthor as $row) { ?>
 				<tr>
 					<td><?php echo $row['book_id']; ?></td>
-					<td><strong><?php echo $row['title']; ?></strong></td>
-					<td><?php echo $row['edition']; ?></td>
-					<td><?php echo $row['genre_name']; ?></td>
+					<td><strong><?php echo htmlspecialchars($row['title']); ?></strong></td>
+					<td><?php echo htmlspecialchars($row['edition']); ?></td>
+					<td><?php echo htmlspecialchars($row['genre_name']); ?></td>
 					<td><?php echo $row['date_published']; ?></td>
 					<td>
 						<span class="rating">
@@ -121,8 +121,8 @@ if (!isset($_SESSION['username'])) {
 						</span>
 					</td>
 					<td><?php echo $row['date_added']; ?></td>
-					<td><?php echo $row['added_by'] ? $row['added_by'] : 'N/A'; ?></td>
-					<td><?php echo $row['last_updated_by'] ? $row['last_updated_by'] : 'N/A'; ?></td>
+					<td><?php echo $row['added_by'] ? htmlspecialchars($row['added_by']) : 'N/A'; ?></td>
+					<td><?php echo $row['last_updated_by'] ? htmlspecialchars($row['last_updated_by']) : 'N/A'; ?></td>
 					<td><?php echo $row['last_updated']; ?></td>
 					<td class="table-actions">
 						<a href="editbook.php?book_id=<?php echo $row['book_id']; ?>&author_id=<?php echo $_GET['author_id']; ?>" class="action-edit">Edit</a>

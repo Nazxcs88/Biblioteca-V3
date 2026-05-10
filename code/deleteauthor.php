@@ -22,7 +22,7 @@ if (!isset($_SESSION['username'])) {
 		<h1>Biblioteca</h1>
 		<p>A Curated Collection of Authors, Genres & Books</p>
 		<div class="header-nav">
-			<span class="user-greeting">Logged in as: <strong><?php echo $_SESSION['username']; ?></strong></span>
+			<span class="user-greeting">Logged in as: <strong><?php echo htmlspecialchars($_SESSION['username']); ?></strong></span>
 			<a href="core/handleForms.php?logoutAUser=1">Logout</a>
 		</div>
 	</div>
@@ -38,9 +38,9 @@ if (!isset($_SESSION['username'])) {
 				Are you sure you want to delete this author? All their books will also be removed.
 			</p>
 
-			<h2><strong>Name:</strong> <?php echo $getAuthorByID['first_name'] . ' ' . $getAuthorByID['last_name']; ?></h2>
-			<h2><strong>Publisher:</strong> <?php echo $getAuthorByID['publisher']; ?></h2>
-			<h2><strong>Specialization:</strong> <?php echo $getAuthorByID['specialization']; ?></h2>
+			<h2><strong>Name:</strong> <?php echo htmlspecialchars($getAuthorByID['first_name']) . ' ' . htmlspecialchars($getAuthorByID['last_name']); ?></h2>
+			<h2><strong>Publisher:</strong> <?php echo htmlspecialchars($getAuthorByID['publisher']); ?></h2>
+			<h2><strong>Specialization:</strong> <?php echo htmlspecialchars($getAuthorByID['specialization']); ?></h2>
 			<h2><strong>Rating:</strong> 
 				<?php 
 					$r = intval($getAuthorByID['rating']);

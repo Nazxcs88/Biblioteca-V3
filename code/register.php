@@ -23,17 +23,21 @@ require_once 'core/dbConfig.php';
 			<p class="auth-subtitle">Register to start cataloging</p>
 
 			<?php if (isset($_SESSION['message'])) { ?>
-				<div class="auth-message"><?php echo $_SESSION['message']; ?></div>
+				<div class="auth-message"><?php echo htmlspecialchars($_SESSION['message']); ?></div>
 			<?php } unset($_SESSION['message']); ?>
 
-			<form action="core/handleForms.php" method="POST">
+				<form action="core/handleForms.php" method="POST">
 				<div class="form-group" style="margin-bottom: 15px;">
 					<label for="username">Username</label>
 					<input type="text" name="username" id="username" required>
 				</div>
-				<div class="form-group" style="margin-bottom: 20px;">
+				<div class="form-group" style="margin-bottom: 15px;">
 					<label for="password">Password</label>
 					<input type="password" name="password" id="password" required>
+				</div>
+				<div class="form-group" style="margin-bottom: 20px;">
+					<label for="confirm_password">Confirm Password</label>
+					<input type="password" name="confirm_password" id="confirm_password" required>
 				</div>
 				<button type="submit" name="registerUserBtn" class="btn btn-primary" style="width: 100%;">Register</button>
 			</form>

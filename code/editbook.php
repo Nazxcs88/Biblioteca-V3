@@ -22,7 +22,7 @@ if (!isset($_SESSION['username'])) {
 		<h1>Biblioteca</h1>
 		<p>A Curated Collection of Authors, Genres & Books</p>
 		<div class="header-nav">
-			<span class="user-greeting">Logged in as: <strong><?php echo $_SESSION['username']; ?></strong></span>
+			<span class="user-greeting">Logged in as: <strong><?php echo htmlspecialchars($_SESSION['username']); ?></strong></span>
 			<a href="core/handleForms.php?logoutAUser=1">Logout</a>
 		</div>
 	</div>
@@ -37,11 +37,11 @@ if (!isset($_SESSION['username'])) {
 			<form action="core/handleForms.php?book_id=<?php echo $_GET['book_id']; ?>&author_id=<?php echo $_GET['author_id']; ?>" method="POST">
 				<div class="form-group" style="margin-bottom: 12px;">
 					<label for="title">Book Title</label>
-					<input type="text" name="title" id="title" value="<?php echo $getBookByID['title']; ?>">
+					<input type="text" name="title" id="title" value="<?php echo htmlspecialchars($getBookByID['title']); ?>">
 				</div>
 				<div class="form-group" style="margin-bottom: 12px;">
 					<label for="edition">Edition</label>
-					<input type="text" name="edition" id="edition" value="<?php echo $getBookByID['edition']; ?>">
+					<input type="text" name="edition" id="edition" value="<?php echo htmlspecialchars($getBookByID['edition']); ?>">
 				</div>
 				<div class="form-group" style="margin-bottom: 12px;">
 					<label for="datePublished">Date Published</label>
@@ -49,7 +49,7 @@ if (!isset($_SESSION['username'])) {
 				</div>
 				<div class="form-group" style="margin-bottom: 12px;">
 					<label for="description">Description</label>
-					<textarea name="description" id="description" rows="3"><?php echo $getBookByID['description']; ?></textarea>
+					<textarea name="description" id="description" rows="3"><?php echo htmlspecialchars($getBookByID['description']); ?></textarea>
 				</div>
 				<div class="form-group" style="margin-bottom: 18px;">
 					<label for="bookRating">Rating (1-5)</label>

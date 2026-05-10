@@ -22,7 +22,7 @@ if (!isset($_SESSION['username'])) {
 		<h1>Biblioteca</h1>
 		<p>A Curated Collection of Authors, Genres & Books</p>
 		<div class="header-nav">
-			<span class="user-greeting">Logged in as: <strong><?php echo $_SESSION['username']; ?></strong></span>
+			<span class="user-greeting">Logged in as: <strong><?php echo htmlspecialchars($_SESSION['username']); ?></strong></span>
 			<a href="core/handleForms.php?logoutAUser=1">Logout</a>
 		</div>
 	</div>
@@ -38,8 +38,8 @@ if (!isset($_SESSION['username'])) {
 				Are you sure you want to delete this genre? All books in this genre will also be removed.
 			</p>
 
-			<h2><strong>Genre:</strong> <?php echo $getGenreByID['genre_name']; ?></h2>
-			<h2><strong>Description:</strong> <?php echo $getGenreByID['description']; ?></h2>
+			<h2><strong>Genre:</strong> <?php echo htmlspecialchars($getGenreByID['genre_name']); ?></h2>
+			<h2><strong>Description:</strong> <?php echo htmlspecialchars($getGenreByID['description']); ?></h2>
 			<h2><strong>Date Added:</strong> <?php echo $getGenreByID['date_added']; ?></h2>
 
 			<div style="margin-top: 25px; display: flex; gap: 12px;">

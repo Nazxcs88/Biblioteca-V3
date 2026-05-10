@@ -22,7 +22,7 @@ if (!isset($_SESSION['username'])) {
 		<h1>Biblioteca</h1>
 		<p>A Curated Collection of Authors, Genres & Books</p>
 		<div class="header-nav">
-			<span class="user-greeting">Logged in as: <strong><?php echo $_SESSION['username']; ?></strong></span>
+			<span class="user-greeting">Logged in as: <strong><?php echo htmlspecialchars($_SESSION['username']); ?></strong></span>
 			<a href="core/handleForms.php?logoutAUser=1">Logout</a>
 		</div>
 	</div>
@@ -38,10 +38,10 @@ if (!isset($_SESSION['username'])) {
 				Are you sure you want to delete this book?
 			</p>
 
-			<h2><strong>Title:</strong> <?php echo $getBookByID['title']; ?></h2>
-			<h2><strong>Edition:</strong> <?php echo $getBookByID['edition']; ?></h2>
-			<h2><strong>Author:</strong> <?php echo $getBookByID['author_name']; ?></h2>
-			<h2><strong>Genre:</strong> <?php echo $getBookByID['genre_name']; ?></h2>
+			<h2><strong>Title:</strong> <?php echo htmlspecialchars($getBookByID['title']); ?></h2>
+			<h2><strong>Edition:</strong> <?php echo htmlspecialchars($getBookByID['edition']); ?></h2>
+			<h2><strong>Author:</strong> <?php echo htmlspecialchars($getBookByID['author_name']); ?></h2>
+			<h2><strong>Genre:</strong> <?php echo htmlspecialchars($getBookByID['genre_name']); ?></h2>
 			<h2><strong>Published:</strong> <?php echo $getBookByID['date_published']; ?></h2>
 			<h2><strong>Rating:</strong> <?php echo $getBookByID['book_rating']; ?>/5</h2>
 			<h2><strong>Date Added:</strong> <?php echo $getBookByID['date_added']; ?></h2>

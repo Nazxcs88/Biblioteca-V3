@@ -22,7 +22,7 @@ if (!isset($_SESSION['username'])) {
 		<h1>Biblioteca</h1>
 		<p>A Curated Collection of Authors, Genres & Books</p>
 		<div class="header-nav">
-			<span class="user-greeting">Logged in as: <strong><?php echo $_SESSION['username']; ?></strong></span>
+			<span class="user-greeting">Logged in as: <strong><?php echo htmlspecialchars($_SESSION['username']); ?></strong></span>
 			<a href="core/handleForms.php?logoutAUser=1">Logout</a>
 		</div>
 	</div>
@@ -37,11 +37,11 @@ if (!isset($_SESSION['username'])) {
 			<form action="core/handleForms.php?genre_id=<?php echo $_GET['genre_id']; ?>" method="POST">
 				<div class="form-group" style="margin-bottom: 12px;">
 					<label for="genreName">Genre Name</label>
-					<input type="text" name="genreName" id="genreName" value="<?php echo $getGenreByID['genre_name']; ?>">
+					<input type="text" name="genreName" id="genreName" value="<?php echo htmlspecialchars($getGenreByID['genre_name']); ?>">
 				</div>
 				<div class="form-group" style="margin-bottom: 18px;">
 					<label for="description">Description</label>
-					<textarea name="description" id="description" rows="3"><?php echo $getGenreByID['description']; ?></textarea>
+					<textarea name="description" id="description" rows="3"><?php echo htmlspecialchars($getGenreByID['description']); ?></textarea>
 				</div>
 				<button type="submit" name="editGenreBtn" class="btn btn-gold">Update Genre</button>
 			</form>
